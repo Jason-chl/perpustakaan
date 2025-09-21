@@ -50,6 +50,16 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/peminjaman', [PeminjamanController::class, 'store'])->name('peminjaman.store');
     Route::post('/peminjaman/{peminjaman}/return', [PeminjamanController::class, 'returnBook'])->name('peminjaman.return');
+
+    Route::get('/member/peminjaman', function () {
+        /** @var \App\Models\Member $member */
+        $member = auth()->user();
+        if ($member->role !== 'member') {
+            return redirect('/dashboard')->with('error', 'Akses hanya untuk member.');
+        }
+        $peminjaman = Peminjaman::with('book')->where('member_id', $member->id)->get();
+        return view('peminjaman.member', compact('peminjaman', 'member'));
+    })->name('member.peminjaman');
 });
 
 Route::get('/dashboard', function () {

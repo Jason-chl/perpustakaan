@@ -33,7 +33,6 @@
                     @elseif($isMember)
                         {{-- Navbar untuk Member --}}
                         <a href="{{ route('dashboard') }}" class="text-sm font-medium {{ request()->routeIs('dashboard') ? 'text-indigo-600' : 'text-gray-600 hover:text-indigo-600' }} transition">Dashboard</a>
-                        <a href="{{ route('member.peminjaman') }}" class="text-sm font-medium {{ request()->routeIs('member.peminjaman') ? 'text-indigo-600' : 'text-gray-600 hover:text-indigo-600' }} transition">Riwayat Peminjaman</a>
                     @endif
                     <div class="flex items-center gap-3 pl-4 ml-2 border-l border-gray-200">
                         <span class="text-sm text-gray-600">{{ auth()->user()?->name ?? 'User' }}</span>
